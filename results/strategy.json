@@ -1,0 +1,376 @@
+{
+ "torque": {
+  "forward": {
+   "force": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "ankle": [
+    22.9,
+    37.8,
+    48.9,
+    42.3,
+    39.5,
+    120.1
+   ],
+   "hip": [
+    4.2,
+    8.1,
+    20.7,
+    30.1,
+    37.9,
+    120.0
+   ],
+   "step_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "backward": {
+   "force": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "ankle": [
+    21.3,
+    29.6,
+    29.6,
+    37.7,
+    38.4,
+    39.4
+   ],
+   "hip": [
+    3.7,
+    16.1,
+    29.9,
+    113.4,
+    82.6,
+    99.3
+   ],
+   "step_rate": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "left": {
+   "force": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "ankle": [
+    2.2,
+    16.1,
+    27.6,
+    22.1,
+    73.4,
+    77.5
+   ],
+   "hip": [
+    24.6,
+    82.9,
+    111.5,
+    135.9,
+    146.2,
+    150.5
+   ],
+   "step_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "right": {
+   "force": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "ankle": [
+    3.0,
+    15.3,
+    30.2,
+    31.2,
+    81.1,
+    84.6
+   ],
+   "hip": [
+    27.4,
+    86.9,
+    115.6,
+    138.1,
+    144.4,
+    147.9
+   ],
+   "step_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "onset_ms": {
+  "0": {
+   "forward": {
+    "Tibialis anterior": {
+     "median": 250.0,
+     "min": 250.0,
+     "max": 250.0
+    },
+    "Gastrocnemius": {
+     "median": 20.0,
+     "min": 20.0,
+     "max": 20.0
+    },
+    "Rectus femoris": {
+     "median": 80.0,
+     "min": 70.0,
+     "max": 80.0
+    },
+    "Hamstrings": {
+     "median": 80.0,
+     "min": 70.0,
+     "max": 80.0
+    },
+    "Iliopsoas": {
+     "median": 100.0,
+     "min": 90.0,
+     "max": 100.0
+    },
+    "Gluteus maximus": null
+   },
+   "backward": {
+    "Tibialis anterior": {
+     "median": 20.0,
+     "min": 20.0,
+     "max": 20.0
+    },
+    "Gastrocnemius": null,
+    "Rectus femoris": null,
+    "Hamstrings": null,
+    "Iliopsoas": null,
+    "Gluteus maximus": {
+     "median": 110.0,
+     "min": 110.0,
+     "max": 130.0
+    }
+   }
+  },
+  "50": {
+   "forward": {
+    "Tibialis anterior": {
+     "median": 270.0,
+     "min": 190.0,
+     "max": 340.0
+    },
+    "Gastrocnemius": {
+     "median": 70.0,
+     "min": 70.0,
+     "max": 70.0
+    },
+    "Rectus femoris": {
+     "median": 120.0,
+     "min": 120.0,
+     "max": 120.0
+    },
+    "Hamstrings": {
+     "median": 120.0,
+     "min": 120.0,
+     "max": 130.0
+    },
+    "Iliopsoas": {
+     "median": 140.0,
+     "min": 140.0,
+     "max": 140.0
+    },
+    "Gluteus maximus": null
+   },
+   "backward": {
+    "Tibialis anterior": {
+     "median": 70.0,
+     "min": 70.0,
+     "max": 70.0
+    },
+    "Gastrocnemius": null,
+    "Rectus femoris": null,
+    "Hamstrings": null,
+    "Iliopsoas": null,
+    "Gluteus maximus": {
+     "median": 150.0,
+     "min": 130.0,
+     "max": 160.0
+    }
+   }
+  },
+  "100": {
+   "forward": {
+    "Tibialis anterior": {
+     "median": 225.0,
+     "min": 210.0,
+     "max": 250.0
+    },
+    "Gastrocnemius": {
+     "median": 120.0,
+     "min": 120.0,
+     "max": 120.0
+    },
+    "Rectus femoris": {
+     "median": 160.0,
+     "min": 160.0,
+     "max": 170.0
+    },
+    "Hamstrings": {
+     "median": 170.0,
+     "min": 160.0,
+     "max": 170.0
+    },
+    "Iliopsoas": {
+     "median": 180.0,
+     "min": 170.0,
+     "max": 180.0
+    },
+    "Gluteus maximus": null
+   },
+   "backward": {
+    "Tibialis anterior": {
+     "median": 120.0,
+     "min": 120.0,
+     "max": 120.0
+    },
+    "Gastrocnemius": null,
+    "Rectus femoris": null,
+    "Hamstrings": null,
+    "Iliopsoas": null,
+    "Gluteus maximus": {
+     "median": 190.0,
+     "min": 180.0,
+     "max": 200.0
+    }
+   }
+  },
+  "150": {
+   "forward": {
+    "Tibialis anterior": {
+     "median": 255.0,
+     "min": 240.0,
+     "max": 270.0
+    },
+    "Gastrocnemius": {
+     "median": 170.0,
+     "min": 170.0,
+     "max": 170.0
+    },
+    "Rectus femoris": {
+     "median": 210.0,
+     "min": 210.0,
+     "max": 210.0
+    },
+    "Hamstrings": {
+     "median": 210.0,
+     "min": 200.0,
+     "max": 210.0
+    },
+    "Iliopsoas": {
+     "median": 220.0,
+     "min": 210.0,
+     "max": 220.0
+    },
+    "Gluteus maximus": null
+   },
+   "backward": {
+    "Tibialis anterior": {
+     "median": 170.0,
+     "min": 170.0,
+     "max": 170.0
+    },
+    "Gastrocnemius": null,
+    "Rectus femoris": null,
+    "Hamstrings": null,
+    "Iliopsoas": null,
+    "Gluteus maximus": {
+     "median": 230.0,
+     "min": 220.0,
+     "max": 240.0
+    }
+   }
+  },
+  "100 noisy": {
+   "forward": {
+    "Tibialis anterior": null,
+    "Gastrocnemius": {
+     "median": 160.0,
+     "min": 130.0,
+     "max": 210.0
+    },
+    "Rectus femoris": {
+     "median": 170.0,
+     "min": 120.0,
+     "max": 220.0
+    },
+    "Hamstrings": {
+     "median": 170.0,
+     "min": 130.0,
+     "max": 210.0
+    },
+    "Iliopsoas": {
+     "median": 180.0,
+     "min": 120.0,
+     "max": 230.0
+    },
+    "Gluteus maximus": null
+   },
+   "backward": {
+    "Tibialis anterior": {
+     "median": 130.0,
+     "min": 120.0,
+     "max": 220.0
+    },
+    "Gastrocnemius": null,
+    "Rectus femoris": {
+     "median": 285.0,
+     "min": 140.0,
+     "max": 380.0
+    },
+    "Hamstrings": null,
+    "Iliopsoas": {
+     "median": 210.0,
+     "min": 130.0,
+     "max": 330.0
+    },
+    "Gluteus maximus": {
+     "median": 160.0,
+     "min": 130.0,
+     "max": 240.0
+    }
+   }
+  }
+ }
+}
