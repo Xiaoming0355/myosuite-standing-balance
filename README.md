@@ -92,7 +92,7 @@ Run commands from the repository root. Results were produced on Windows with Pyt
 | Train the policy | `python src/train.py --out runs/hl1`, then `python src/scale_policy.py runs/hl1/last.npz 0.5 runs/hl1/last_half.npz` |
 | Retrain under delay | `python src/train_delay.py --out runs/delay_strict` |
 
-Evaluation runs up to 16 processes; use `--workers` to lower this if memory is short.
+Evaluation runs up to 16 processes; use `--workers` to lower this if memory is short. The pose and delay commands reproduce the reported numbers. The push command draws different onset times from the ones in the figure, so its rates can differ by a few points (a rerun gave 29% and 69% at 300 N instead of 23% and 65%).
 
 ```
 configs/   controller parameters
