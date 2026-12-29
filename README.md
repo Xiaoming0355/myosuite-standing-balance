@@ -4,7 +4,7 @@ A MyoSuite leg model (`myoLegStandRandom-v0`, simulated in MuJoCo) stays upright
 
 ![Recovering from a 300 N forward push with one step (half speed)](media/push_300N.gif)
 
-*A 300 N forward push for 0.15 s, shown at half speed. [One-minute video](media/standing_balance_1min.mp4) (ends with the 100 ms delay test).*
+*A 300 N forward push for 0.15 s, shown at half speed. [One-minute video](media/standing_balance_1min.mp4) (ends with the 100 ms delay test; its closing figures, 75.7% and 84.3%, come from an earlier set of 300 poses and one training seed).*
 
 ## Results
 
@@ -12,7 +12,8 @@ A MyoSuite leg model (`myoLegStandRandom-v0`, simulated in MuJoCo) stays upright
 |---|---|
 | Random start poses, stand for 10 s | **93.0%** of 600 unseen poses (95% CI 90.7–94.8) |
 | Pushes, 0.15 s at the pelvis | Recovers from 150 N in all 16 directions; up to 350 N forward |
-| 100 ms sensory delay, sensor noise and model error | **84.3%** of 300 unseen poses |
+| Three training seeds, 600 further poses | 91.0–93.5%, against 84.7% for the controller alone |
+| 100 ms sensory delay, sensor noise and model error | **85.0%** of 300 unseen poses, against 73.3% for the controller alone |
 
 **This is not end-to-end RL.** The hand-designed controller alone reaches 85.2%, and the learned policy adds 7.8 points. A network that controlled the muscles directly, trained by imitating an earlier controller, reached about 40% on a separate set of 300 poses; it is not part of this repository.
 
@@ -57,12 +58,24 @@ A harder condition adds sensor noise and an internal model that is 5% too heavy 
 
 ![Retraining](media/delay_retraining.png)
 
-- **The original policy still helps**: 84.3% vs. 75.7% without RL (it saves 48 poses and loses 22; p ≈ 0.003).
-- **Retraining under delay did not help.** Staying close to the original policy gave 81.3% (no reliable difference, p ≈ 0.14). Loosening that constraint gave 76.0% (worse, p ≈ 0.002). Each setting has one complete seed at most, and the loose run stopped after 92 updates instead of about 220, so this does not show that RL has reached its limit.
+- **The original policy still helps**: 85.0% vs. 73.3% without RL (it saves 49 poses and loses 14; p < 0.0001).
+- **Retraining under delay did not help.** Two settings were trained with three seeds each. On average neither beat the original policy, and the final checkpoints were worse. No loose run improved on its starting point, so its "best" checkpoint is the original policy.
 
 ![Reaction time](media/reaction_time.png)
 
 Without noise, the first muscle responds 20 ms after the delayed signal arrives. Delays of 50–100 ms give 70–120 ms, close to the 73–110 ms reported for people [1]. That study moved the floor instead of pushing the pelvis, so the comparison is approximate.
+
+## Delay and muscle weakness
+
+Both reaction time and strength change with age. These tests combine a longer delay with weaker muscles. This is a loose analogy, not an estimate of fall risk in people.
+
+![Delay and weakness](media/delay_weakness.png)
+
+- **From random poses, the policy helps in all nine conditions**, by 8 to 17 points.
+- **For pushes, its benefit shrinks as conditions get harder**: from 22 points (100 ms, full strength) to 4 points (200 ms, 60% strength).
+- **It does not use a new strategy.** It steps slightly less often than the controller alone.
+
+The [full report](docs/robustness.md) has the push limits, statistics, retraining details and comparison with ageing studies.
 
 ## Limitations
 
@@ -70,7 +83,7 @@ Without noise, the first muscle responds 20 ms after the delayed signal arrives.
 - The noise and model-error levels were chosen by hand, not fitted to human data. All senses share one delay.
 - Calf use during quiet standing is not human-like: tibialis anterior is active and soleus is nearly silent, the opposite of what is measured in people [2].
 - The leg model has no trunk muscles.
-- The released policy comes from a single training seed.
+- Only one of the three trained policies is released, and only that one was tested with weakness.
 
 ## Run it
 
@@ -86,13 +99,14 @@ Run commands from the repository root. Results were produced on Windows with Pyt
 | Render a push to video | `python src/render.py push.mp4 --force 300 --direction forward` |
 | Random start poses | `python src/eval_poses.py` |
 | Push recovery | `python src/eval_push.py` |
-| Delay, noise and model error | `python src/eval_delay.py "none,100,1,1,1" "rl,100,1,1,1"` |
+| Delay, noise and model error | `python src/eval_delay.py "none,100,1,1,1" "rl,100,1,1,1" --seed0 3200000` |
 | Ankle/hip and reaction-time data | `python src/analyze_strategy.py` |
-| Redraw the figures | `python src/make_figures.py` |
+| Delay and muscle weakness (about 6 hours) | `python src/eval_robustness.py --out my_robustness.json` |
+| Redraw the figures | `python src/make_figures.py` and `python src/analyze_robustness.py` |
 | Train the policy | `python src/train.py --out runs/hl1`, then `python src/scale_policy.py runs/hl1/last.npz 0.5 runs/hl1/last_half.npz` |
-| Retrain under delay | `python src/train_delay.py --out runs/delay_strict` |
+| Retrain under delay | `python src/train_delay.py --out runs/anchored_s1 --updates 220` |
 
-Evaluation runs up to 16 processes; use `--workers` to lower this if memory is short. The pose and delay commands reproduce the reported numbers. The push command draws different onset times from the ones in the figure, so its rates can differ by a few points (a rerun gave 29% and 69% at 300 N instead of 23% and 65%).
+Evaluation runs up to 16 processes; use `--workers` to lower this if memory is short. The pose command reproduces the reported numbers, and so does the delay command as written. The push command draws different onset times from the ones in the figure, so its rates can differ by a few points (a rerun gave 29% and 69% at 300 N instead of 23% and 65%).
 
 ```
 configs/   controller parameters
@@ -100,6 +114,7 @@ models/    released policy and hard start poses used in training
 results/   data behind the figures
 media/     figures and video
 src/       code
+docs/      robustness report
 ```
 
 ## References

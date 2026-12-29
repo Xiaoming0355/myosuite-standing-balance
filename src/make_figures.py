@@ -1,4 +1,7 @@
-"""Draw all README figures from results/*.json into media/."""
+"""Draw the README figures from results/*.json into media/.
+
+The training-seed, retraining and weakness figures come from analyze_robustness.py.
+"""
 import json
 
 import matplotlib
@@ -137,16 +140,6 @@ def delay():
     b.set_title("Largest push survived in at least half of 16 directions")
     a.legend(frameon=False, loc="center right")
     save(fig, "delay.png")
-
-    fig, ax = plt.subplots(figsize=(7.4, 2.6))
-    names = {"none": "No RL", "rl": "Original RL policy", "retrained (strict)":
-             "Retrained, anchored", "retrained (loose)": "Retrained, loose (short run)"}
-    rows = [(names[r["policy"]], wilson(sum(r["poses"]), len(r["poses"])))
-            for r in d if r["set"] == "final"]
-    bars(ax, rows, 1)
-    ax.set_xlabel("Stood for 10 s (%), 300 new poses, line = 95% CI")
-    ax.set_title("100 ms delay + predictor + sensor noise + model error")
-    save(fig, "delay_retraining.png")
 
 
 def reaction_time():

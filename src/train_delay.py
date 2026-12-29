@@ -1,10 +1,10 @@
 """Fine-tune the released policy with 100 ms delay, predictor, sensor noise and model error.
 
-    python src/train_delay.py --out runs/delay_strict                                 # anchored
-    python src/train_delay.py --out runs/delay_loose --anchor 0.02 --std 0.3 --lr 3e-4
+    python src/train_delay.py --out runs/anchored_s1 --updates 220
+    python src/train_delay.py --out runs/loose_s1 --updates 220 --anchor 0.02 --std 0.3 --lr 3e-4
 
-Neither setting beat the original policy (see README). The network also receives a "surprise"
-signal: sensed minus predicted pelvis velocity.
+On average neither setting beat the original policy (see docs/robustness.md). The network also
+receives a "surprise" signal: sensed minus predicted pelvis velocity.
 """
 import argparse
 import os
