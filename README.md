@@ -4,7 +4,7 @@ A MyoSuite leg model (`myoLegStandRandom-v0`, simulated in MuJoCo) stays upright
 
 ![Recovering from a 300 N forward push with one step (half speed)](media/push_300N.gif)
 
-*A 300 N forward push for 0.15 s, shown at half speed. [One-minute video](media/standing_balance_1min.mp4) (ends with the 100 ms delay test; its closing figures, 75.7% and 84.3%, come from an earlier set of 300 poses and one training seed).*
+*A 300 N forward push for 0.15 s, shown at half speed. [51-second video](media/standing_balance_1min.mp4): the same push with and without RL, delayed sensing and weaker muscles. Its 82.7% at 100 ms delay comes from a different set of 300 poses than the 85.0% in the table below.*
 
 ## Results
 
